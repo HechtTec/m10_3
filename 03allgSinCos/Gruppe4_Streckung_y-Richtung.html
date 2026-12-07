@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streckung und Stauchung des Graphen in y-Richtung</title><style>
+:root{
+  --bg:#f6f3ec;--panel:#fffdf8;--ink:#1d1b17;--muted:#6b665c;--line:#d8d2c4;--soft:#ece7da;
+  --sin:#1b5fa6;--f:#c4262e;--arc:#2d6a3e;--good:#2d6a3e;--bad:#a3262a;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#191816;--panel:#22201d;--ink:#ece8de;--muted:#a39e92;--line:#3b3832;--soft:#2c2a26;
+    --sin:#74b3ee;--f:#f08e90;--arc:#86c493;--good:#86c493;--bad:#f08e90}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Aptos,"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+header{padding:36px 0 14px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 8px}
+header p{margin:0;color:var(--muted);max-width:64ch}
+.tag{display:inline-block;font-weight:700;font-size:.85rem;color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px;padding:8px 0;font-weight:600;font-size:.9rem;position:sticky;top:0;background:var(--bg);z-index:5;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--ink);outline:none}
+section{padding:36px 0 30px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:1.4rem;margin:0 0 4px}
+h3{font-weight:700;font-size:.95rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.panel+.panel{margin-top:16px}
+svg{display:block;width:100%;height:auto}
+label,.ctl{font-weight:600;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--ink);margin:6px 0}
+button{font:inherit;font-weight:600;font-size:.9rem;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;padding:5px 10px;cursor:pointer}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sin);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700;font-size:1.02rem;margin:0 0 8px}
+.legend i{display:inline-block;width:20px;height:4px;vertical-align:middle;margin-right:6px}
+#lg-blue{color:var(--sin)}#lg-red{color:var(--f)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:10px}
+#val{font-weight:700;color:var(--f);min-width:6.5em;font-size:1.1rem;font-variant-numeric:tabular-nums}
+#readout{min-height:1.6em;font-size:.9rem;color:var(--muted);margin-top:8px}
+.cb{color:var(--sin);font-weight:700}.cr{color:var(--f);font-weight:700}
+table.cmp{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+table.cmp th{background:var(--soft);font-weight:700}
+table.cmp.m td,table.cmp.m th{font-size:.88rem}
+#meas{margin-top:10px}
+ol.tasks{margin:18px 0 0;padding-left:1.4em}
+ol.tasks>li{margin:16px 0}
+ol.tasks>li::marker{font-weight:700}
+p.op{margin:0 0 4px;font-weight:600}p.ln{margin:6px 0}
+.bl{display:inline-block;border-bottom:1.5px solid var(--ink);height:1.1em;vertical-align:baseline;margin:0 2px}
+.ans{color:var(--good);font-weight:700;border-bottom:1.5px solid var(--good)}
+details{margin-top:4px;font-size:.95rem}
+summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:.85rem}
+details p{margin:6px 0 0}
+.rule{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin:14px 0 0;font-size:.97rem}
+.rule p{margin:4px 0}
+.rule.good{border-color:var(--good)}.rule.bad{border-color:var(--bad)}
+.zus{margin-top:18px}
+sub{font-size:.75em}
+@media print{nav{display:none}.opts{display:none}}
+</style></head><body><div class="wrap">
+<header><h1>Gruppe 4: Streckung und Stauchung des Graphen in y-Richtung</h1><p>Allgemeine Sinus- und Kosinusfunktionen · Lernpuzzle. Du bist Expertin bzw. Experte für die Streckung und Stauchung in y-Richtung. Am Regler a veränderst du den Funktionsterm von f mit f(x) = a · sin (x), a ≠ 0. Der rote Graph gehört zu f, der blaue Graph zur Sinusfunktion.</p></header>
+<nav aria-label="Bereiche"><a href="index.html">← Übersicht</a><a href="#entdecken">1 Entdecken</a><a href="#aufgaben">2 Aufgaben</a></nav>
+<section id="entdecken"><h2>1 Entdecken</h2>
+<p class="lead">Verändere den Regler und beobachte, wie sich der rote Graph gegenüber dem blauen Graphen verändert. Wenn nichts anderes angegeben ist, wird als Definitionsmenge ℝ verwendet.</p>
+<div class="panel">
+<div class="legend"><span id="lg-blue"></span><span id="lg-red"></span></div>
+<div id="plotbox"></div><div id="readout">Bewege die Maus über den Graphen, um Werte abzulesen.</div>
+<div class="ctl"><span>Regler a</span><input id="sl" type="range" aria-label="Regler a"><span id="val"></span></div>
+<div class="row opts"><span>Basis:</span><label><input type="radio" name="base" value="sin" checked> Sinus</label><label><input type="radio" name="base" value="cos"> Kosinus</label>
+<label><input type="checkbox" id="ck-help"> Hilfspfeile</label><label><input type="checkbox" id="ck-meas"> Messwerte (zur Kontrolle)</label><button id="reset" type="button">Zurücksetzen</button></div>
+<div id="meas"></div></div>
+<div class="rule"><p><b>Zur Erinnerung:</b> Der Betrag |a| ist der Abstand von a zu 0: |3| = 3 und |−2| = 2. Es gilt a ≠ 0. Für 0 &lt; |a| &lt; 1 spricht man in der Mathematik trotzdem von einer Streckung, anschaulich wird der Graph „gestaucht“.</p></div>
+</section>
+<section id="aufgaben"><h2>2 Aufgaben</h2><p class="lead">Notiere deine Ergebnisse auf dem Arbeitsblatt.</p><ol class="tasks"><li><p class="op">Stelle a = 2 ein. Lies für den roten Graphen ab: den höchsten und den tiefsten y-Wert, die Nullstellen im Bereich 0 ≤ x ≤ 2π und die Periodenlänge. Vergleiche mit dem blauen Graphen.</p><p class="ln">höchster y-Wert: <span class="bl" style="min-width:3ch"></span>   tiefster y-Wert: <span class="bl" style="min-width:3ch"></span>   W = <span class="bl" style="min-width:8ch"></span></p><p class="ln">Nullstellen: <span class="bl" style="min-width:10ch"></span>   p = <span class="bl" style="min-width:4ch"></span>. Beide Größen sind <span class="bl" style="min-width:10ch"></span>.</p><details><summary>Tipp</summary><p>Der blaue Graph hat die y-Werte 1 und −1.</p></details></li><li><p class="op">Stelle nacheinander die Werte aus der Tabelle ein. Lies den höchsten y-Wert ab und beschreibe den Graphen mit den Wörtern gestreckt, gestaucht, gespiegelt.</p><table class="cmp"><colgroup><col style="width:9.0%"><col style="width:20.9%"><col style="width:25.4%"><col style="width:44.8%"></colgroup><tr><th>a</th><th>höchster y-Wert</th><th>Wertemenge W</th><th>Der blaue Graph wird …</th></tr><tr><td>3</td><td><span class="bl" style="min-width:3ch"></span></td><td><span class="bl" style="min-width:7ch"></span></td><td>mit Faktor <span class="bl" style="min-width:3ch"></span> <span class="bl" style="min-width:9ch"></span></td></tr><tr><td>0,5</td><td><span class="bl" style="min-width:3ch"></span></td><td><span class="bl" style="min-width:9ch"></span></td><td>mit Faktor <span class="bl" style="min-width:3ch"></span> <span class="bl" style="min-width:9ch"></span></td></tr><tr><td>−1</td><td><span class="bl" style="min-width:3ch"></span></td><td><span class="bl" style="min-width:7ch"></span></td><td>an der <span class="bl" style="min-width:7ch"></span> <span class="bl" style="min-width:9ch"></span></td></tr><tr><td>−2</td><td><span class="bl" style="min-width:3ch"></span></td><td><span class="bl" style="min-width:7ch"></span></td><td>mit Faktor <span class="bl" style="min-width:3ch"></span> <span class="bl" style="min-width:9ch"></span> und <span class="bl" style="min-width:9ch"></span></td></tr></table></li><li><p class="op">Formuliere eine Regel und ergänze die Lücken.</p><p class="ln">Der Graph von f mit f(x) = a · sin (x), a ≠ 0, entsteht aus dem Graphen der Sinusfunktion durch Streckung mit dem Faktor <span class="bl" style="min-width:4ch"></span> in <span class="bl" style="min-width:3ch"></span>-Richtung. Für |a| &gt; 1 wird der Graph <span class="bl" style="min-width:9ch"></span>, für 0 &lt; |a| &lt; 1 <span class="bl" style="min-width:9ch"></span>. Für a &lt; 0 wird er zusätzlich an der <span class="bl" style="min-width:7ch"></span> gespiegelt. Die Zahl |a| heißt <span class="bl" style="min-width:9ch"></span>. Es gilt W = [<span class="bl" style="min-width:5ch"></span>; <span class="bl" style="min-width:5ch"></span>].</p></li><li><p class="op">Gib einen Funktionsterm an: Der Graph entsteht aus dem Graphen der Sinusfunktion durch Streckung mit dem Faktor 4 in y-Richtung und Spiegelung an der x-Achse.</p><p class="ln">f(x) = <span class="bl" style="min-width:14ch"></span></p></li><li><p class="op">Wechsle zu Kosinus. Gib die Wertemenge von f mit f(x) = −3 · cos (x) an.</p><p class="ln">W = <span class="bl" style="min-width:9ch"></span></p></li></ol><div class="panel zus"><b>Zusatz: Begründe, warum die Nullstellen von f für jedes a ≠ 0 mit denen der Sinusfunktion übereinstimmen.</b><p class="ln">a · sin (x) = 0 gilt genau dann, wenn sin (x) = 0, denn a ≠ 0.</p></div><div class="rule"><p><b>Experten-Auftrag: Erkläre deiner Stammgruppe (1) die Regel aus Aufgabe 3, (2) ein Beispiel am Regler und (3), was sich nicht ändert.</b></p></div></section>
+
+</div><script>const CFG={"gid": 4, "teacher": false, "yr": [-4.8, 4.8], "h": 400};
+const TAU=2*Math.PI, PI=Math.PI, NBSP=' ', MINUS='−';
+const G=CFG.gid, TEACHER=CFG.teacher;
+const XL=-PI-0.55, XR=3*PI+0.6, YL=CFG.yr[0], YH=CFG.yr[1], W=900, H=CFG.h;
+const sx=x=>(x-XL)/(XR-XL)*W, sy=y=>(YH-y)/(YH-YL)*H;
+const BL=['−4','−3','−2','−1','−2/3','−1/2','1/2','2/3','1','3/2','2','3','4'];
+const BV=[-4,-3,-2,-1,-2/3,-1/2,1/2,2/3,1,3/2,2,3,4];
+const AV=[-4,-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3,4];
+const st={c:0,d:0,bi:BV.indexOf(1),ai:AV.indexOf(1),base:'sin',help:TEACHER,cmp:false,meas:TEACHER};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const num=(v,dec=2)=>{let s=(Math.round(v*Math.pow(10,dec))/Math.pow(10,dec)).toString().replace('.',',');if(s==='-0')s='0';return s.replace('-',MINUS)};
+function fracPi(x){ if(Math.abs(x)<1e-9) return '0'; const r=x/PI;
+  for(let d=1;d<=12;d++){const n=Math.round(r*d); if(n!==0&&Math.abs(r*d-n)<1e-7){const g=gcd(n,d),a=n/g,b=d/g;
+    const top=(Math.abs(a)===1?'':Math.abs(a))+'π'; return (a<0?MINUS:'')+top+(b===1?'':'/'+b);} } return null; }
+const fx=x=>fracPi(x)||num(x,2);
+const fn=()=>st.base;
+const nb=s=>s.replace(/\b(sin|cos) \(/g,'$1'+NBSP+'(');
+function P(){ const phi=st.base==='sin'?0:PI/2; let A=1,B=1,Cc=0,D=0;
+  if(G===1)Cc=st.c; if(G===2)D=st.d; if(G===3)B=BV[st.bi]; if(G===4)A=AV[st.ai]; return {A,B,C:Cc,D,phi}; }
+const mk=p=>x=>p.A*Math.sin(p.B*(x+p.C)+p.phi)+p.D;
+const BASE={A:1,B:1,C:0,D:0}; 
+function term(p){ const f=fn(); let s;
+  if(G===1) s=p.C===0?f+' (x)':f+' (x '+(p.C>0?'+':MINUS)+' '+fracPi(Math.abs(p.C))+')';
+  if(G===2) s=p.D===0?f+' (x)':f+' (x) '+(p.D>0?'+':MINUS)+' '+num(Math.abs(p.D));
+  if(G===3){const l=BL[st.bi]; s=l==='1'?f+' (x)':(/\//.test(l)?f+' ('+l+' · x)':f+' ('+l+'x)');}
+  if(G===4){const a=AV[st.ai]; s=a===1?f+' (x)':num(a)+' · '+f+' (x)';}
+  return nb(s); }
+function ext(p,phiOverride){ // Hoch- und Nullstellen
+  const phi=p.phi, hs=[], zs=[]; const sA=Math.sign(p.A);
+  for(let k=-14;k<=14;k++){ const th=sA*PI/2+TAU*k; const x=(th-phi)/p.B-p.C; hs.push(x); }
+  const s=-p.D/p.A;
+  if(Math.abs(s)<=1+1e-9){ const al=Math.asin(Math.max(-1,Math.min(1,s)));
+    for(let k=-14;k<=14;k++){ [al+TAU*k, PI-al+TAU*k].forEach(th=>{ zs.push((th-phi)/p.B-p.C); }); } }
+  const uniq=a=>{a.sort((u,v)=>u-v); const o=[]; a.forEach(v=>{ if(!o.length||Math.abs(v-o[o.length-1])>1e-7) o.push(v);}); return o;};
+  return {hs:uniq(hs), zs:uniq(zs)}; }
+function curve(f,x0,x1){ let d='',n=Math.ceil((x1-x0)/0.015); for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n; d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(f(x)).toFixed(1);} return d; }
+function piTick(n){ // n*pi/2
+  const m=Math.abs(n), sg=n<0?MINUS:''; if(n%2===0){const q=m/2; return {t:sg+(q===1?'':q)+'π'}; }
+  return {num:sg+(m===1?'':m)+'π', den:'2'}; }
+function plotSVG(){
+  const p=P(), f=mk(p), g=mk({A:1,B:1,C:0,D:0,phi:p.phi});
+  let s='<svg id="plot" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphen">'+
+  '<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arc)"/></marker>'+
+  '<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--f)"/></marker>'+
+  '<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>'+
+  '<rect width="'+W+'" height="'+H+'" fill="var(--panel)"/><g stroke="var(--line)" stroke-width="1">';
+  for(let k=Math.ceil(XL/(PI/4));k<=Math.floor(XR/(PI/4));k++) s+='<line x1="'+sx(k*PI/4)+'" x2="'+sx(k*PI/4)+'" y1="0" y2="'+H+'"/>';
+  for(let y=Math.ceil(YL*2)/2;y<=YH;y+=0.5) s+='<line x1="0" x2="'+W+'" y1="'+sy(y)+'" y2="'+sy(y)+'"/>';
+  s+='</g><g stroke="var(--ink)" stroke-width="1.6"><line x1="0" x2="'+(W-6)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" marker-end="url(#ak)"/><line x1="'+sx(0)+'" x2="'+sx(0)+'" y1="'+H+'" y2="8" marker-end="url(#ak)"/></g>';
+  s+='<g font-size="15" fill="var(--ink)" text-anchor="middle">';
+  for(let n=-2;n<=6;n++){ if(n===0)continue; const x=n*PI/2, t=piTick(n), X=sx(x), Y=sy(0);
+    s+='<line x1="'+X+'" x2="'+X+'" y1="'+(Y-4)+'" y2="'+(Y+4)+'" stroke="var(--ink)"/>';
+    if(t.t) s+='<text x="'+X+'" y="'+(Y+20)+'">'+t.t+'</text>';
+    else s+='<text x="'+X+'" y="'+(Y+17)+'" font-size="13">'+t.num+'</text><line x1="'+(X-9)+'" x2="'+(X+9)+'" y1="'+(Y+21)+'" y2="'+(Y+21)+'" stroke="var(--ink)"/><text x="'+X+'" y="'+(Y+34)+'" font-size="13">'+t.den+'</text>'; }
+  s+='</g><g font-size="14" fill="var(--ink)" text-anchor="end">';
+  for(let y=Math.ceil(YL);y<=Math.floor(YH);y++){ if(y===0)continue; s+='<line x1="'+(sx(0)-4)+'" x2="'+(sx(0)+4)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" stroke="var(--ink)"/><text x="'+(sx(0)-8)+'" y="'+(sy(y)+5)+'">'+(y<0?MINUS+(-y):y)+'</text>'; }
+  s+='<text x="'+(sx(0)-8)+'" y="'+(sy(0)+17)+'">0</text></g>';
+  s+='<text x="'+(W-14)+'" y="'+(sy(0)-8)+'" font-size="15" fill="var(--ink)" text-anchor="end" font-style="italic">x</text><text x="'+(sx(0)+10)+'" y="20" font-size="15" fill="var(--ink)" font-style="italic">y</text>';
+  const draw=(fct,col,w,dash)=>{ s+='<path d="'+curve(fct,XL,-PI)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="6 5"/>'+
+     '<path d="'+curve(fct,3*PI,XR)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="6 5"/>'+
+     '<path d="'+curve(fct,-PI,3*PI)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="3 5"':'')+'/>'; };
+  if(G===1&&st.cmp){ const alt=st.base==='sin'?(x=>Math.cos(x)):(x=>Math.sin(x)); draw(alt,'var(--arc)',2.2,true); }
+  draw(g,'var(--sin)',2.8); draw(f,'var(--f)',3);
+  if(st.help) s+=helpers(p,f,g);
+  s+='<line id="cross" x1="0" x2="0" y1="0" y2="'+H+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/></svg>';
+  return s; }
+function lab(x,y,t,col,anchor){ return '<text x="'+sx(x)+'" y="'+sy(y)+'" font-size="14" font-weight="700" fill="'+(col||'var(--arc)')+'" text-anchor="'+(anchor||'middle')+'" paint-order="stroke" stroke="var(--panel)" stroke-width="4">'+t+'</text>'; }
+function arr(x0,y0,x1,y1,col,both){ const m=col==='r'?'ar':'ag'; return '<line x1="'+sx(x0)+'" y1="'+sy(y0)+'" x2="'+sx(x1)+'" y2="'+sy(y1)+'" stroke="'+(col==='r'?'var(--f)':'var(--arc)')+'" stroke-width="2.2" marker-end="url(#'+m+')"'+(both?' marker-start="url(#'+m+')"':'')+'/>'; }
+function helpers(p,f,g){ let s=''; const e=ext(p), e0=ext({A:1,B:1,C:0,D:0,phi:p.phi});
+  if(G===1){ const xb=e0.hs.filter(v=>v>-PI&&v<=PI)[0]; let xr=xb-p.C; if(Math.abs(p.C)>1e-9){ s+=arr(xb,1.35,xr,1.35); s+=lab((xb+xr)/2,1.52,MINUS+'c = '+(fracPi(-p.C)||num(-p.C)).replace(/^−?/,m=>m)); } }
+  if(G===2&&p.D!==0){ [0,PI,2*PI].forEach(x=>{ const y0=g(x); s+=arr(x,y0,x,y0+p.D); s+=lab(x+0.12,y0+p.D/2,num(p.D),'var(--arc)','start'); }); }
+  if(G===3){ const b0=e0.hs.filter(v=>v>=0)[0], r0=e.hs.filter(v=>v>=0)[0], pp=TAU/Math.abs(p.B);
+    s+=arr(b0,1.35,b0+TAU,1.35,'g',true)+lab(b0+PI,1.52,'p = 2π');
+    s+=arr(r0,1.05,r0+pp,1.05,'r',true)+lab(r0+pp/2,0.82,'p = '+(fracPi(pp)||num(pp)),'var(--f)'); }
+  if(G===4&&p.A!==1){ const x=e0.hs.filter(v=>v>0)[0]; s+=arr(x,0,x,f(x)); s+=lab(x+0.12,f(x)/2,'Faktor '+num(Math.abs(p.A)),'var(--arc)','start'); }
+  return s; }
+function measTable(p){ const e=ext(p), e0=ext({A:1,B:1,C:0,D:0,phi:p.phi});
+  const H1=(E,pp)=>E.hs.filter(v=>v>-PI+1e-9&&v<=PI+1e-9).map(v=>'H('+fx(v)+' | '+num(pp.D+Math.abs(pp.A))+')').join(', ')||'–';
+  const Z=(E)=>{const z=E.zs.filter(v=>v>=-1e-9&&v<=TAU+1e-9); return z.length?z.map(v=>fx(Math.max(0,v))).join('; '):'keine';};
+  const pb={A:1,B:1,C:0,D:0}, per=a=>fx(TAU/Math.abs(a.B)), Wm=a=>'['+num(a.D-Math.abs(a.A))+'; '+num(a.D+Math.abs(a.A))+']';
+  return '<table class="cmp m"><tr><th></th><th>Hochpunkt (−π &lt; x ≤ π)</th><th>Nullstellen in [0; 2π]</th><th>p</th><th>W</th></tr>'+
+   '<tr><td class="cb">blau</td><td>'+H1(e0,pb)+'</td><td>'+Z(e0)+'</td><td>'+per(pb)+'</td><td>'+Wm(pb)+'</td></tr>'+
+   '<tr><td class="cr">rot</td><td>'+H1(e,p)+'</td><td>'+Z(e)+'</td><td>'+per(p)+'</td><td>'+Wm(p)+'</td></tr></table>'; }
+function render(){ const p=P();
+  document.getElementById('plotbox').innerHTML=plotSVG();
+  document.getElementById('lg-blue').textContent=nb('y = '+st.base+' (x)');
+  document.getElementById('lg-red').textContent=nb('y = '+term(p));
+  const v=document.getElementById('val'); 
+  if(G===1) v.textContent='c = '+fracPi(st.c); if(G===2) v.textContent='d = '+num(st.d); if(G===3) v.textContent='b = '+BL[st.bi]; if(G===4) v.textContent='a = '+num(AV[st.ai]);
+  const m=document.getElementById('meas'); m.style.display=st.meas?'block':'none'; if(st.meas) m.innerHTML=measTable(p);
+  bind(); }
+function bind(){ const svg=document.getElementById('plot'), ro=document.getElementById('readout'); const p=P(), f=mk(p), g=mk({A:1,B:1,C:0,D:0,phi:p.phi});
+  svg.addEventListener('mousemove',e=>{ const r=svg.getBoundingClientRect(), X=XL+(e.clientX-r.left)/r.width*(XR-XL); const c=document.getElementById('cross'); c.setAttribute('x1',sx(X)); c.setAttribute('x2',sx(X)); c.setAttribute('visibility','visible');
+    ro.innerHTML='x = '+fx(X)+' &nbsp;|&nbsp; <span class="cb">blau: y = '+num(g(X))+'</span> &nbsp;|&nbsp; <span class="cr">rot: y = '+num(f(X))+'</span>'; });
+  svg.addEventListener('mouseleave',()=>{document.getElementById('cross').setAttribute('visibility','hidden');}); }
+document.addEventListener('DOMContentLoaded',()=>{
+  const sl=document.getElementById('sl');
+  if(G===1){sl.min=-12;sl.max=12;sl.step=1;sl.value=0;sl.oninput=()=>{st.c=sl.value*PI/12;render();};}
+  if(G===2){sl.min=-10;sl.max=10;sl.step=1;sl.value=0;sl.oninput=()=>{st.d=sl.value*0.25;render();};}
+  if(G===3){sl.min=0;sl.max=BV.length-1;sl.step=1;sl.value=st.bi;sl.oninput=()=>{st.bi=+sl.value;render();};}
+  if(G===4){sl.min=0;sl.max=AV.length-1;sl.step=1;sl.value=st.ai;sl.oninput=()=>{st.ai=+sl.value;render();};}
+  document.querySelectorAll('input[name=base]').forEach(r=>r.onchange=()=>{st.base=r.value;render();});
+  document.getElementById('ck-help').checked=st.help; document.getElementById('ck-help').onchange=e=>{st.help=e.target.checked;render();};
+  document.getElementById('ck-meas').checked=st.meas; document.getElementById('ck-meas').onchange=e=>{st.meas=e.target.checked;render();};
+  const cc=document.getElementById('ck-cmp'); if(cc) cc.onchange=e=>{st.cmp=e.target.checked;render();};
+  document.getElementById('reset').onclick=()=>{ st.c=0;st.d=0;st.bi=BV.indexOf(1);st.ai=AV.indexOf(1); sl.value=(G===1||G===2)?0:(G===3?st.bi:st.ai); render(); };
+  render(); });
+</script></body></html>

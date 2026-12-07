@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lernpuzzle: Allgemeine Sinus- und Kosinusfunktionen</title><style>
+:root{
+  --bg:#f6f3ec;--panel:#fffdf8;--ink:#1d1b17;--muted:#6b665c;--line:#d8d2c4;--soft:#ece7da;
+  --sin:#1b5fa6;--f:#c4262e;--arc:#2d6a3e;--good:#2d6a3e;--bad:#a3262a;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#191816;--panel:#22201d;--ink:#ece8de;--muted:#a39e92;--line:#3b3832;--soft:#2c2a26;
+    --sin:#74b3ee;--f:#f08e90;--arc:#86c493;--good:#86c493;--bad:#f08e90}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Aptos,"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+header{padding:36px 0 14px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 8px}
+header p{margin:0;color:var(--muted);max-width:64ch}
+.tag{display:inline-block;font-weight:700;font-size:.85rem;color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px;padding:8px 0;font-weight:600;font-size:.9rem;position:sticky;top:0;background:var(--bg);z-index:5;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--ink);outline:none}
+section{padding:36px 0 30px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:1.4rem;margin:0 0 4px}
+h3{font-weight:700;font-size:.95rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.panel+.panel{margin-top:16px}
+svg{display:block;width:100%;height:auto}
+label,.ctl{font-weight:600;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--ink);margin:6px 0}
+button{font:inherit;font-weight:600;font-size:.9rem;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;padding:5px 10px;cursor:pointer}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sin);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700;font-size:1.02rem;margin:0 0 8px}
+.legend i{display:inline-block;width:20px;height:4px;vertical-align:middle;margin-right:6px}
+#lg-blue{color:var(--sin)}#lg-red{color:var(--f)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:10px}
+#val{font-weight:700;color:var(--f);min-width:6.5em;font-size:1.1rem;font-variant-numeric:tabular-nums}
+#readout{min-height:1.6em;font-size:.9rem;color:var(--muted);margin-top:8px}
+.cb{color:var(--sin);font-weight:700}.cr{color:var(--f);font-weight:700}
+table.cmp{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+table.cmp th{background:var(--soft);font-weight:700}
+table.cmp.m td,table.cmp.m th{font-size:.88rem}
+#meas{margin-top:10px}
+ol.tasks{margin:18px 0 0;padding-left:1.4em}
+ol.tasks>li{margin:16px 0}
+ol.tasks>li::marker{font-weight:700}
+p.op{margin:0 0 4px;font-weight:600}p.ln{margin:6px 0}
+.bl{display:inline-block;border-bottom:1.5px solid var(--ink);height:1.1em;vertical-align:baseline;margin:0 2px}
+.ans{color:var(--good);font-weight:700;border-bottom:1.5px solid var(--good)}
+details{margin-top:4px;font-size:.95rem}
+summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:.85rem}
+details p{margin:6px 0 0}
+.rule{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin:14px 0 0;font-size:.97rem}
+.rule p{margin:4px 0}
+.rule.good{border-color:var(--good)}.rule.bad{border-color:var(--bad)}
+.zus{margin-top:18px}
+sub{font-size:.75em}
+@media print{nav{display:none}.opts{display:none}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;text-decoration:none;color:var(--ink)}
+.card:hover,.card:focus-visible{background:var(--soft);outline:none}
+.card .n{font-weight:700;font-size:.85rem;color:var(--muted)}.card b{font-size:1.1rem}.card .f{color:var(--f);font-weight:700}.card .d{color:var(--muted);font-size:.93rem}
+</style></head><body><div class="wrap">
+<header><h1>Lernpuzzle: Allgemeine Sinus- und Kosinusfunktionen</h1><p>Der Graph der Funktion f mit f(x) = a · sin (b (x + c)) + d entsteht aus dem Graphen der Sinusfunktion durch Streckung, Verschiebung und Spiegelung. Jede Gruppe untersucht einen Parameter.</p></header>
+<section><h2>Wähle die Seite deiner Expertengruppe</h2><p class="lead">Öffne die Seite, die deine Lehrkraft dir zugeteilt hat. Verändere den Regler, beobachte den Graphen und bearbeite die Aufgaben. Halte deine Ergebnisse auf dem Arbeitsblatt fest.</p>
+<div class="cards"><a class="card" href="Gruppe1_Verschiebung_x-Richtung.html"><span class="n">Gruppe 1</span><b>Verschiebung des Graphen in x-Richtung</b><span class="f">y = sin (x + c)</span><span class="d">Wie verschiebt sich der Graph, wenn du etwas zum Argument addierst? Regler c.</span></a><a class="card" href="Gruppe2_Verschiebung_y-Richtung.html"><span class="n">Gruppe 2</span><b>Verschiebung des Graphen in y-Richtung</b><span class="f">y = sin (x) + d</span><span class="d">Wie verschiebt sich der Graph, wenn du etwas zum Funktionswert addierst? Regler d.</span></a><a class="card" href="Gruppe3_Streckung_x-Richtung.html"><span class="n">Gruppe 3</span><b>Streckung des Graphen in x-Richtung</b><span class="f">y = sin (bx)</span><span class="d">Wie verändert sich die Periode, wenn du das Argument mit b multiplizierst? Regler b.</span></a><a class="card" href="Gruppe4_Streckung_y-Richtung.html"><span class="n">Gruppe 4</span><b>Streckung und Stauchung des Graphen in y-Richtung</b><span class="f">y = a · sin (x)</span><span class="d">Wie verändert sich die Höhe des Graphen, wenn du den Funktionswert mit a multiplizierst? Regler a.</span></a></div></section></div></body></html>
